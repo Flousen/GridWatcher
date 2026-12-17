@@ -1,0 +1,51 @@
+# Deploys two sites from one Pages project:
+#   main -> https://flousen.github.io/GridWatcher/
+#   beta -> https://flousen.github.io/GridWatcher/beta/
+# This file is the same on both branches. The deploy always runs on main (the only branch the
+# github-pages environment accepts); a push to beta just starts that run.
+name: Pages
+
+on:
+  push:
+    branches: [main, beta]
+  workflow_dispatch:
+
+jobs:
+  trigger-from-beta:
+    if: github.ref_name == 'beta'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  deploy:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          ref: beta
+          path: site/beta
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3   # leaves out .git and .github
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

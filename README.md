@@ -58,3 +58,7 @@ Errors are tracked as Pauli operators in binary (x, z) form — exactly how real
 Chapter 7 simulates the protected qubits exactly, at the logical level, with a stabilizer tableau (the same bits-per-qubit trick that makes such circuits easy for normal computers; magic states break it, which the bonus level says). Its rules and costs follow Litinski. Simplified and said in the game: a turn is one action, Y needs a widened patch, each patch answers one question per step, fix-ups after random outcomes are done by software, and level 6 uses Chapter 6's perfect-check model (one round of checks per step, a measured trend extended beyond d = 7) rather than realistic noisy checks.
 
 Based in part on D. Litinski, *A Game of Surface Codes: Large-Scale Quantum Computing with Lattice Surgery*, Quantum 3, 128 (2019).
+
+## Branches and deployment
+
+`main` holds chapters 1–6 and is served at https://flousen.github.io/GridWatcher/. `beta` (this branch) adds Chapter 7 and is served at https://flousen.github.io/GridWatcher/beta/. A push to either branch runs `.github/workflows/pages.yml`, which deploys both.
