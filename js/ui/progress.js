@@ -39,7 +39,7 @@
       write(p);
     },
     log(chapter) { return (read()[chapter] || {}).log || {}; },
-    // Small extra data a chapter keeps next to its progress, e.g. Chapter 7's last plan.
+    // Small extra data a chapter keeps next to its progress, e.g. Chapter 7's last plan (beta branch).
     save(chapter, key, value) {
       const p = read();
       const c = p[chapter] || {};
